@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Risk Detection Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Customer Risk Detection Tool</h1>
+        <p>Standardized health scoring based on behavioral signals</p>
+    </header>
+
+    <div class="main">
+
+        <div class="panel">
+            <div class="panel-title">Customer Details</div>
+
+            <div class="field">
+                <label>Days Since Last Interaction *</label>
+                <input type="number" id="days" placeholder="e.g. 10" min="0">
+            </div>
+
+            <div class="field">
+                <label>Usage Level *</label>
+                <select id="usage">
+                    <option value="">Select usage level</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Active Complaint *</label>
+                <select id="complaint">
+                    <option value="">Select</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Customer Stage *</label>
+                <select id="stage">
+                    <option value="">Select stage</option>
+                    <option value="onboarding">Onboarding</option>
+                    <option value="adoption">Adoption</option>
+                    <option value="value">Value Realization</option>
+                    <option value="mature">Mature</option>
+                </select>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="assessRisk()">Assess Risk</button>
+                <button class="btn btn-reset" onclick="resetForm()">Reset</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">Risk Assessment</div>
+
+            <div class="output-row">
+                <div class="output-label">Risk Level</div>
+                <div id="riskLevelWrap" class="output-value empty">—</div>
+            </div>
+
+            <div id="warnBannerWrap" style="display:none">
+                <div class="warn-banner">
+                    <span class="warn-icon">⚠️</span>
+                    <span id="warnBannerText"></span>
+                </div>
+            </div>
+
+            <div class="output-row" id="scoreBreakdownRow" style="display:none">
+                <div class="output-label">Score Breakdown</div>
+                <div class="score-breakdown" id="scoreBreakdown"></div>
+            </div>
+
+            <div class="output-row">
+                <div class="output-label">Primary Risk Driver</div>
+                <div id="riskDriver" class="output-value empty">—</div>
+            </div>
+
+            <div class="output-row">
+                <div class="output-label">Risk Rationale</div>
+                <div id="riskReason" class="output-value empty">—</div>
+            </div>
+
+            <div class="output-row">
+                <div class="output-label">Recommended Action</div>
+                <div id="action" class="output-value empty">—</div>
+            </div>
+
+            <div class="output-row">
+                <div class="output-label">Action Timeline (Next 7 Days)</div>
+                <div id="timelineWrap" class="output-value empty">—</div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
